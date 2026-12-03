@@ -162,9 +162,7 @@ class Helper {
   * Abstract method to provide common interface to accessing helpers internals inside a test.
   */
   _useTo(description: string, fn: any) {
-    if (!description || !fn) throw new Error('useTo requires "description:string" and "fn:async function" as arguments');
-    //@ts-ignore
-    if (fn[Symbol.toStringTag] !== 'AsyncFunction') throw new Error(`Not async function!\n${fn}\nNative helpers API is asynchronous, please update this function be async`);
+    if (!description || typeof fn !== 'function') throw new Error('useTo requires "description:string" and "fn:function" as arguments');
     fn.toString = () => 'fn()';
     return fn(this);
   }

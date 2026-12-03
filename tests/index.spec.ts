@@ -31,40 +31,34 @@ describe('Abstract helper',  () => {
   });
 
   test('throws error when nothing is passed to _useTo', () => {
-    try {
-      _Helper._useTo();
-    } catch (e) {
-      expect(e.message).toContain('useTo requires "description:string" and "fn:async function" as arguments');
-    }
+    expect(() => _Helper._useTo()).toThrow('useTo requires "description:string" and "fn:function" as arguments');
   });
 
   test('throws error when fn is not passed to _useTo', () => {
-    try {
-      _Helper._useTo('hello');
-    } catch (e) {
-      expect(e.message).toContain('useTo requires "description:string" and "fn:async function" as arguments');
-    }
+    expect(() => _Helper._useTo('hello')).toThrow('useTo requires "description:string" and "fn:function" as arguments');
+  });
+
+  test('throws error when fn passed to _useTo is not a function', () => {
+    expect(() => _Helper._useTo('hello', 'world')).toThrow('useTo requires "description:string" and "fn:function" as arguments');
   });
 
   test('throws error when description is not passed to _useTo', () => {
-    try {
-      _Helper._useTo(undefined, function () {});
-    } catch (e) {
-      expect(e.message).toContain('useTo requires "description:string" and "fn:async function" as arguments');
-    }
-  });
-
-  test('throws error when non async fn is passed to _useTo', () => {
-    try {
-      _Helper._useTo('hello', function () {});
-    } catch (e) {
-      expect(e.message).toContain('Not async function!');
-    }
+    expect(() => _Helper._useTo(undefined, function () {})).toThrow('useTo requires "description:string" and "fn:function" as arguments');
   });
 
   test('no error when all valid args passed to _useTo', async () => {
       const res = _Helper._useTo('hello', async function hello () { return 'hi' });
       expect(await res).toEqual('hi');
+  });
+
+  test('passes the helper to fn of _useTo', () => {
+    const res = _Helper._useTo('hello', (helper) => helper);
+    expect(res).toBe(_Helper);
+  });
+
+  test('accepts a function returning a promise in _useTo', async () => {
+    const res = _Helper._useTo('hello', () => Promise.resolve('hi'));
+    expect(await res).toEqual('hi');
   });
 
   test('validate config of custom helper', async () => {
