@@ -7,6 +7,7 @@
  *
  * Hooks (methods starting with `_`) can be used to setup/teardown,
  * or handle execution flow.
+ * All hooks except `_test` may return a promise, CodeceptJS waits for it.
  *
  * Methods are expected to return a value in order to be wrapped in promise.
  */
@@ -52,27 +53,30 @@ class Helper {
 
   /**
    * Hook executed before all tests
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _init() {
+  _init(): void | Promise<void> {
 
   }
 
   /**
    * Hook executed before each test.
    * @param {Mocha.Test} [test]
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _before(test = null) {
+  _before(test = null): void | Promise<void> {
 
   }
 
   /**
    * Hook executed after each test
    * @param {Mocha.Test} [test]
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _after(test = null) {
+  _after(test = null): void | Promise<void> {
 
   }
 
@@ -92,9 +96,10 @@ class Helper {
    * Hook executed after each passed test
    *
    * @param {Mocha.Test} test
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _passed(test: any) {
+  _passed(test: any): void | Promise<void> {
 
   }
 
@@ -102,9 +107,10 @@ class Helper {
    * Hook executed after each failed test
    *
    * @param {Mocha.Test} test
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _failed(test: any) {
+  _failed(test: any): void | Promise<void> {
 
   }
 
@@ -112,9 +118,10 @@ class Helper {
    * Hook executed before each step
    *
    * @param {CodeceptJS.Step} step
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _beforeStep(step: any) {
+  _beforeStep(step: any): void | Promise<void> {
 
   }
 
@@ -122,9 +129,10 @@ class Helper {
    * Hook executed after each step
    *
    * @param {CodeceptJS.Step} step
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _afterStep(step: any) {
+  _afterStep(step: any): void | Promise<void> {
 
   }
 
@@ -132,9 +140,10 @@ class Helper {
    * Hook executed before each suite
    *
    * @param {Mocha.Suite} suite
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _beforeSuite(suite: any) {
+  _beforeSuite(suite: any): void | Promise<void> {
 
   }
 
@@ -142,9 +151,10 @@ class Helper {
    * Hook executed after each suite
    *
    * @param {Mocha.Suite} suite
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _afterSuite(suite: any) {
+  _afterSuite(suite: any): void | Promise<void> {
 
   }
 
@@ -152,9 +162,10 @@ class Helper {
    * Hook executed after all tests are executed
    *
    * @param {Mocha.Suite} suite
+   * @returns {void | Promise<void>}
    * @protected
    */
-  _finishTest(suite: any) {
+  _finishTest(suite: any): void | Promise<void> {
 
   }
 
